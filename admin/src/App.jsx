@@ -7,7 +7,8 @@ import Add from "./pages/Add"
 import List from "./pages/List"
 import Orders from "./pages/Orders"
 import Login from "./components/Login"
- import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'
 import { useEffect } from 'react'
 
 export const backendUrl = import.meta.env.VITE_BACKEND_URL
@@ -21,6 +22,7 @@ const App = () => {
 
   return (
    <div className='bg-gray-50 min-h-screen'>
+    <ToastContainer position="top-right" autoClose={3000} />
     {token === "" 
     ? <Login setToken={setToken}/> 
     : <>

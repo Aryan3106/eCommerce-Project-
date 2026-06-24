@@ -9,20 +9,20 @@ const Login = ({setToken}) => {
     const [password , setPassword] = useState('')
 
     const onSubmitHandler = async (e) => {
+        e.preventDefault()
+
         try {
-            e.preventDefault()
             const response = await axios.post(backendUrl + '/api/user/admin' , {email , password})
             if(response.data.success){
+                localStorage.setItem('token', response.data.token)
+                localStorage.setItem('adminToken', response.data.token)
                 setToken(response.data.token)
             } else {
-                toast.error(response.data.message)
+                toast.error(response.data.message || response.data.msg || 'Login failed')
             }
-            
-            
         } catch (error) {
-            console.log(error);
+            console.error(error)
             toast.error(error.message)
-            
         }
     }
 

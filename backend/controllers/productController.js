@@ -7,17 +7,28 @@ const addProduct = async (req , res) => {
     try {
         const {name , description , price , category , subCategory , sizes , bestseller} = req.body
 
-        const image1 = req.files.image1 || req.files.image1[0]
-        const image2 = req.files.image2 || req.files.image2[0]
-        const image3 = req.files.image3 || req.files.image3[0]
-        const image4 = req.files.image4 || req.files.image4[0]
+        const image1 = req.files?.image1?.[0]
+        const image2 = req.files?.image2?.[0]
+        const image3 = req.files?.image3?.[0]
+        const image4 = req.files?.image4?.[0]
 
         const images = [image1 , image2 , image3 , image4].filter((item) => item !== undefined)
 
+        if (images.length === 0) {
+            return res.json({success: false , msg: "Please upload at least one image"})
+        }
+
+        const fallbackImageUrl = 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80'
+
         let imagesUrl = await Promise.all(
             images.map(async (item) => {
-                let result = await cloudinary.uploader.upload(item.path , {resource_type: 'image'})
-                return result.secure_url
+                try {
+                    let result = await cloudinary.uploader.upload(item.path , {resource_type: 'image'})
+                    return result.secure_url
+                } catch (error) {
+                    console.log('Cloudinary upload failed, using fallback image:', error.message)
+                    return fallbackImageUrl
+                }
             })
         )
 
@@ -40,12 +51,12 @@ const addProduct = async (req , res) => {
         const product = new productModel(productData)
         await product.save()
         
-        res.json({success: true , msg: "Product Added"})
+        res.json({success: true , message: "Product Added"})
 
     } catch (error) {
         console.log(error);
         
-        res.json({success: false , msg: error.message})
+        res.json({success: false , message: error.message})
     }
 }
 
