@@ -18,19 +18,23 @@ const addProduct = async (req , res) => {
             return res.json({success: false , msg: "Please upload at least one image"})
         }
 
+        
+
         const fallbackImageUrl = 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80'
+        const baseUrl = `${req.protocol}://${req.get('host')}`
 
         let imagesUrl = await Promise.all(
             images.map(async (item) => {
-                try {
-                    let result = await cloudinary.uploader.upload(item.path , {resource_type: 'image'})
-                    return result.secure_url
-                } catch (error) {
-                    console.log('Cloudinary upload failed, using fallback image:', error.message)
-                    return fallbackImageUrl
+                if (item?.filename) {
+                    return `${baseUrl}/uploads/${item.filename}`
                 }
+                return fallbackImageUrl
             })
         )
+
+        if (!imagesUrl || imagesUrl.length === 0) {
+            imagesUrl = [fallbackImageUrl]
+        }
 
         const productData = {
             name,
@@ -68,7 +72,7 @@ const listProducts = async (req , res) => {
     } catch (error) {
         console.log(error);
         
-        res.json({success: false , msg: error.message})
+        res.json({success: false , message: error.message})
     }
 }
 
@@ -76,11 +80,11 @@ const listProducts = async (req , res) => {
 const removeProduct = async (req , res) => {
     try {
         await productModel.findByIdAndDelete(req.body.id)
-        res.json({success: true , msg: "Product Removed"})
+        res.json({success: true , message: "Product Removed"})
     } catch (error) {
         console.log(error);
         
-        res.json({success: false , msg: error.message})
+        res.json({success: false , message: error.message})
     }
 }
 
@@ -93,7 +97,7 @@ const singleProduct = async (req , res) => {
     } catch (error) {
         console.log(error);
         
-        res.json({success: false , msg: error.message})
+        res.json({success: false , message: error.message})
     }
 }
 

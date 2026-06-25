@@ -63,7 +63,7 @@ const Collection = () => {
   }
  }
 
-  useEffect(() => {applyFilter()} , [category , subCategory , search , showSearch])
+  useEffect(() => {applyFilter()} , [category , subCategory , search , showSearch , products])
   useEffect(() => {sortProduct()} , [sortType])
 
   

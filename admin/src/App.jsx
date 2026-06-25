@@ -1,5 +1,5 @@
 import React from 'react'
-import {useState} from 'react'
+import {useState , useEffect} from 'react'
 import Navbar from "./components/Navbar"
 import Sidebar from './components/Sidebar'
 import {Routes , Route} from "react-router-dom"
@@ -9,9 +9,10 @@ import Orders from "./pages/Orders"
 import Login from "./components/Login"
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
-import { useEffect } from 'react'
+
 
 export const backendUrl = import.meta.env.VITE_BACKEND_URL
+export const currency = '$'
 
 const App = () => {
   const [token , setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : '')

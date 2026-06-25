@@ -57,7 +57,7 @@ const Add = ({token}) => {
       console.log('Add product response:', response.data)
 
       if(response.data.success){
-        toast.success(response.data.message)
+        toast.success(response.data.msg || 'Product added successfully')
         setName('')
         setDescription('')
         setImage1(false)
@@ -66,11 +66,11 @@ const Add = ({token}) => {
         setImage4(false)
         setPrice('')
       } else {
-        toast.error(response.data.message)
+        toast.error(response.data.msg || response.data.message || 'Failed to add product')
       }
 
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.response?.data?.msg || error.response?.data?.message || error.message)
       console.log(error);
       
     }
