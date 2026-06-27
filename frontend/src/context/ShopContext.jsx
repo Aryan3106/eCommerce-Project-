@@ -170,6 +170,7 @@ const ShopContextProvider = (props) => {
         navigate,
         backendUrl,
         setToken,
+        setCartItems,
         token
     }
     return (

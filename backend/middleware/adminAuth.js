@@ -16,7 +16,10 @@ const adminAuth = async (req , res , next) => {
         next()
     } catch (error) {
         console.log(error)
-        res.status(403).json({success: false , msg: error.message})
+        const message = error.name === 'TokenExpiredError'
+            ? 'Session expired. Please login again.'
+            : error.message
+        res.status(403).json({success: false , msg: message, message})
     }
 }
 

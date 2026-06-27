@@ -65,4 +65,22 @@ const getUserCart = async (req , res) => {
     }
 }
 
-export {addTocart , updateCart , getUserCart}
+//get user orders (same auth/db pattern as cart/get)
+const getUserOrders = async (req , res) => {
+    try {
+        const {userId} = req.body
+
+        const userData = await userModel.findById(userId)
+        if (!userData) {
+            return res.json({success: false , message: "User not found"})
+        }
+
+        res.json({success: true , orders: userData.orders || []})
+
+    } catch (error) {
+        console.log(error);
+        res.json({success: false , message: error.message})
+    }
+}
+
+export {addTocart , updateCart , getUserCart , getUserOrders}

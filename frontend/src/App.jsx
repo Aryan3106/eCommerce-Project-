@@ -8,6 +8,7 @@ import Cart from './pages/Cart'
 import Login from './pages/Login'
 import PlaceOrder from './pages/PlaceOrder'
 import Orders from './pages/Orders'
+import Verify from './pages/Verify'
 import Collection from './pages/Collection'
 import NavBar from './components/NavBar'
 import Footer from './components/Footer'
@@ -28,6 +29,7 @@ const App = () => {
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/place-order" element={<PlaceOrder />} />
+        <Route path="/verify" element={<Verify />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/collection" element={<Collection />} />
       </Routes>
