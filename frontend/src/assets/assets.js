@@ -75,6 +75,7 @@ import stripe_logo from './stripe_logo.png'
 import cross_icon from './cross_icon.png'
 import devlogo from './devlogo.png'
 
+
 export const assets = {
     logo,
     hero_img,
@@ -94,7 +95,8 @@ export const assets = {
     razorpay_logo,
     stripe_logo,
     cross_icon,
-    devlogo
+    devlogo,
+   
 }
 
 export const products = [
