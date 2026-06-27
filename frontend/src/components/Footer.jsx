@@ -7,7 +7,7 @@ const Footer = () => {
         <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-40 text-sm'>
             <div>
                 <img src={assets.devlogo} alt="" className='mb-5 w-32 ' />
-                <p className='w-full md:w-2/3 text-gray-600 '>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem aspernatur ipsam ab suscipit sed quidem, amet esse animi! Rerum, accusantium.</p>
+                <p className='w-full md:w-2/3 text-gray-600 '>DevCart is a full-stack e-commerce platform built using the MERN stack, featuring secure authentication, Stripe payments, Cloudinary-powered media storage, and a responsive user experience. Designed to provide a seamless shopping journey from browsing to checkout.</p>
             </div>
             <div>
                 <p className='text-xl font-medium mb-5 '>COMPANY</p>
@@ -21,7 +21,7 @@ const Footer = () => {
             <div>
                 <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
                 <ul className='flex flex-col gap-1 text-gray-600'>
-                    <li>+1-212-456-7890</li>
+                    
                     <li>Contact:Aryan Ojha</li>
                 </ul>
             </div>
@@ -29,7 +29,7 @@ const Footer = () => {
 
             <div>
                 <hr />
-                <p className='py-5 text-sm text-center '>Copyright 2026@Arsaa - All Right Reserved</p>
+                <p className='py-5 text-sm text-center '>Copyright 2026@Aryan - All Right Reserved</p>
             </div>
     </div>
   )
